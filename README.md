@@ -1,8 +1,10 @@
 # CRUMS — Campus Resource Utilization Management System
 
-CRUMS is a desktop application for monitoring and improving how campus spaces are used. It combines a Tkinter GUI, a SQLite data layer, and an analytics engine to surface underutilized rooms, overcrowded sessions, equipment context, energy wastage, and decision-support recommendations.
+CRUMS is a desktop application for monitoring and improving how campus spaces are used. Its purpose is to **save campus energy by tracking resource and equipment utilization across rooms and schedules**. It combines a Tkinter GUI, a SQLite data layer, and an analytics engine to surface underutilized rooms, overcrowded sessions, equipment context, energy wastage, and decision-support recommendations.
 
 The project is room-centric: rooms are the primary resource, while equipment and area data (labs, corridors, common areas) act as context that explains room-level insights.
+
+> **Note:** Tkinter was a mandatory project requirement for the GUI, so the interface is intentionally built with Tkinter/ttk rather than another desktop framework.
 
 ---
 
