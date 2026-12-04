@@ -1,10 +1,12 @@
 # CRUMS — Campus Resource Utilization Management System
 
-CRUMS is a desktop application for monitoring and improving how campus spaces are used. Its purpose is to **save campus energy by tracking resource and equipment utilization across rooms and schedules**. It combines a Tkinter GUI, a SQLite data layer, and an analytics engine to surface underutilized rooms, overcrowded sessions, equipment context, energy wastage, and decision-support recommendations.
+Campus Resource Utilization Management System built with Python and Tkinter to track occupancy, analytics, and save campus energy.
+
+CRUMS is a desktop application for monitoring and improving how campus spaces are used. Its core purpose is **saving campus energy by tracking room/resource occupancy, equipment usage, and schedules**. It combines a Tkinter GUI, a SQLite data layer, and an analytics engine to surface underutilized rooms, overcrowded sessions, equipment context, energy wastage, and decision-support recommendations.
 
 The project is room-centric: rooms are the primary resource, while equipment and area data (labs, corridors, common areas) act as context that explains room-level insights.
 
-> **Note:** Tkinter was a mandatory project requirement for the GUI, so the interface is intentionally built with Tkinter/ttk rather than another desktop framework.
+> **Requirement:** Using Tkinter for the GUI was a mandatory project requirement, so the interface is intentionally built with Tkinter/ttk rather than another desktop framework.
 
 ---
 
@@ -26,11 +28,13 @@ The project is room-centric: rooms are the primary resource, while equipment and
 | Layer | Technology |
 | --- | --- |
 | Language | Python 3 |
-| GUI | Tkinter / ttk |
+| GUI | Tkinter / ttk (mandatory project requirement) |
 | Charts | Matplotlib, Seaborn |
 | Database | SQLite (`sqlite3`, standard library) |
 | Reports | ReportLab (PDF), plain text |
 | Testing / checks | `unittest`, custom verification scripts |
+
+Key third-party packages: **Matplotlib**, **Seaborn**, **ReportLab** (see `requirements.txt`). Tkinter and SQLite are from the Python standard library.
 
 ---
 
@@ -38,25 +42,25 @@ The project is room-centric: rooms are the primary resource, while equipment and
 
 ```text
 CRM_python/
-├── main.py                     # Application entry point
-├── gui_dashboard.py            # Tkinter views, dashboard, charts, report export
+├── main.py                     # Application entry point (initializes DB, launches GUI)
+├── gui_dashboard.py            # Tkinter/ttk views, dashboard, charts, report export
 ├── analytics_engine.py         # Metrics, decision support, wastage analysis
 ├── data_simulator.py           # Deterministic data/energy simulation
 ├── db_manager.py               # SQLite schema and data access helpers
-├── custom_calendar.py          # Reusable date-picker dialog
+├── custom_calendar.py          # Reusable Tkinter date-picker dialog
 ├── requirements.txt            # Third-party dependencies
 ├── .env.example                # Example environment variables (safe placeholders)
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 ├── images/
-│   └── calender.png            # App calendar icon
+│   └── calender.png            # Calendar icon used by the GUI
 ├── docs/
 │   └── screenshots/            # Drop GUI screenshots here
 │       ├── dashboard.png
 │       ├── analytics.png
 │       └── reports.png
-└── tests/
+└── tests/                      # Unit tests and verification scripts
     ├── __init__.py
     ├── test_analytics_view.py
     ├── validate_equipment_fix.py
@@ -121,21 +125,28 @@ cp .env.example .env
 python main.py
 ```
 
-The first launch creates `crm.db` and opens the dashboard. Use the sidebar to log usage, view timetables, explore analytics, manage resources, and export reports.
+The first launch creates `crm.db` (local SQLite database) and opens the Tkinter dashboard. Use the sidebar to log usage, view timetables, explore analytics, manage resources, and export reports.
 
 ---
 
-## Running the Verification Scripts
+## Running Tests
 
-The scripts in `tests/` can be run individually:
+Run the unit test suite in `tests/`:
 
 ```bash
-python tests/test_analytics_view.py
+python -m unittest discover -s tests -p "test_*.py"
+```
+
+You can also run the verification scripts individually for module-level checks:
+
+```bash
+python tests/verify_db_changes.py
+python tests/verify_logic.py
 python tests/verify_architecture.py
 python tests/verify_extension.py
 ```
 
-Some verification scripts rebuild the local database with simulated data. Back up `crm.db` first if it contains data you want to keep.
+> **Note:** Some verification scripts rebuild the local database with simulated data. Back up `crm.db` first if it contains data you want to keep.
 
 ---
 
