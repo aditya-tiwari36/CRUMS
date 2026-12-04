@@ -1165,7 +1165,9 @@ class AnalyticsView(ttk.Frame):
             fig.text(0.5, 0.5, "No Data Available for this Room", ha='center', fontsize=14, color=SECONDARY_TEXT)
             return
 
-        # Boxed metrics concept using text placement
+        # 1. Boxed metrics concept using text placement
+        ax1 = fig.add_subplot(231)
+        ax1.axis('off')
         ax1.text(0.25, 0.7, "Health Score", ha='center', fontsize=11, color=SECONDARY_TEXT)
         ax1.text(0.25, 0.5, f"{stats['health_score']}", ha='center', fontsize=22, weight='bold', color=GOOD_COLOR)
         

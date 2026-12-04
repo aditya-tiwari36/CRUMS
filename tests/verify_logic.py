@@ -1,6 +1,10 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import db_manager
 import analytics_engine
-import os
 
 def test_backend_logic():
     print("=== STARTING VERIFICATION ===")

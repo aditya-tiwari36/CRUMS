@@ -4,6 +4,11 @@ Verification script for CRUMS Equipment-as-Context Architecture.
 Demonstrates that equipment is used ONLY as explanatory context, not as a resource type.
 """
 
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import db_manager
 import data_simulator
 import analytics_engine
@@ -18,10 +23,7 @@ def verify_architecture():
     # Initialize fresh database
     print("\n1. INITIALIZING SYSTEM")
     print("-" * 70)
-    db_manager.init_db()
-    data_simulator.seed_rooms()
-    data_simulator.generate_past_logs(days=10)
-    data_simulator.generate_equipment_context(days=10)
+    data_simulator.run_simulation(days=10)
     print("✓ Database initialized with room usage and equipment context data")
     
     # Test analytics pipeline

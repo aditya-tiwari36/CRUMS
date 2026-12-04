@@ -6,14 +6,17 @@ Verification script for UI enhancements:
 3. AnalyticsView shows equipment in single room view
 """
 
+import os
 import re
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def verify_changes():
     print("=" * 70)
     print("VERIFYING UI ENHANCEMENTS FOR UNIFIED RESOURCE MANAGEMENT")
     print("=" * 70)
     
-    with open("gui_dashboard.py", "r") as f:
+    with open(os.path.join(PROJECT_ROOT, "gui_dashboard.py"), "r") as f:
         content = f.read()
     
     tests = []
@@ -61,7 +64,7 @@ def verify_changes():
                   test7))
     
     # Test 8: Equipment visualization in single room view
-    test8 = 'Equipment in {room_id}' in content and 'ax3.set_title' in content
+    test8 = 'equipment_data = db_manager.get_equipment_context_for_room' in content and 'ax3.set_title' in content
     tests.append(("✓" if test8 else "✗",
                   "Equipment visualization added to single room view",
                   test8))

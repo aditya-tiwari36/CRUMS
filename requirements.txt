@@ -1,0 +1,6 @@
+# Third-party dependencies for CRUMS
+# Install with: pip install -r requirements.txt
+
+matplotlib>=3.7
+seaborn>=0.12
+reportlab>=4.0

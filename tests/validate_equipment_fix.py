@@ -7,6 +7,11 @@ Demonstrates:
 3. Report deduplication and brevity
 """
 
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import db_manager
 import analytics_engine
 import data_simulator
@@ -17,10 +22,7 @@ def main():
     print("="*70)
     
     # Setup
-    db_manager.init_db()
-    data_simulator.seed_rooms()
-    data_simulator.generate_past_logs(days=5)
-    data_simulator.generate_equipment_context(days=5)
+    data_simulator.run_simulation(days=5)
     
     # ===== METRIC 1: Data Reduction =====
     all_records = db_manager.get_all_equipment_context()

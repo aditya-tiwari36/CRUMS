@@ -3,12 +3,16 @@
 Verification script for UI bug fixes
 """
 
+import os
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 def verify_fixes():
     print("=" * 70)
     print("VERIFYING UI BUG FIXES")
     print("=" * 70)
     
-    with open("gui_dashboard.py", "r") as f:
+    with open(os.path.join(PROJECT_ROOT, "gui_dashboard.py"), "r") as f:
         content = f.read()
     
     tests = []
@@ -43,16 +47,16 @@ def verify_fixes():
                   "Analytics tight_layout improved (pad=3.0)",
                   test5))
     
-    # Test 6: Decision Summary text wrapping
-    test6 = 'wraplength=500' in content
+    # Test 6: Decision Summary uses Treeview for structured lists
+    test6 = 'self.create_treeview' in content and 'self.underutilized_tree' in content
     tests.append(("✓" if test6 else "✗",
-                  "Decision Summary text labels wrapped properly",
+                  "Decision Summary uses Treeview for structured lists",
                   test6))
     
-    # Test 7: Decision Summary uses tk.Label for wrapping
-    test7 = 'reason_label = tk.Label(frame' in content
+    # Test 7: Decision Summary renders reasons in a dedicated column
+    test7 = 'Context/Reason' in content and 'create_treeview' in content
     tests.append(("✓" if test7 else "✗",
-                  "Decision Summary uses tk.Label for text wrapping",
+                  "Decision Summary renders reasons in a dedicated column",
                   test7))
     
     # Test 8: All equipment context functions in Dashboard
